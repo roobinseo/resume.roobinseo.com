@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Robin Seo — Résumé</title>
+<meta name="description" content="Résumé of Robin Seo, theoretical physics and mathematics student at UC Berkeley: neural networks, research, NASA L'SPACE, software engineering, and ventures.">
+<meta property="og:title" content="Robin Seo, Résumé">
+<meta property="og:description" content="Theoretical physics and mathematics at UC Berkeley: research, engineering and ventures.">
+<meta property="og:url" content="https://resume.roobinseo.com">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&family=Schibsted+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root { --paper:#F6F7F4; --ink:#1A2233; --soft:#5A6372; --rule:#CDD2D8; --a:#B07F00; --b:#2E5E9E; --c:#2F7D6B;
+          --serif:"STIX Two Text",serif; --sans:"Schibsted Grotesk",system-ui,sans-serif; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--paper); color:var(--ink); font:400 18.5px/1.65 var(--serif); }
+  a { color:var(--b); text-decoration:none; } a:hover { text-decoration:underline; }
+  :focus-visible { outline:2px solid var(--b); outline-offset:3px; }
+  .doc { max-width:1040px; margin:0 auto; padding:28px 32px 80px; }
+  .running a { color:var(--soft); }
+  .linkbtn { font:inherit; color:var(--b); background:none; border:0; padding:0; cursor:pointer; }
+  .linkbtn:hover { text-decoration:underline; }
+  .running { display:flex; justify-content:space-between; font:400 13px var(--sans); color:var(--soft); border-bottom:1px solid var(--rule); padding-bottom:10px; }
+
+  .title { text-align:center; padding:72px 0 36px; }
+  .title h1 { font-weight:400; font-size:clamp(48px,7vw,84px); line-height:1; margin:0 0 18px; letter-spacing:-.01em; }
+  .title .aff { font-style:italic; color:var(--soft); margin:0; }
+  .title .links { font:400 14px var(--sans); margin-top:14px; display:flex; gap:20px; justify-content:center; flex-wrap:wrap; }
+
+  .abstract { max-width:640px; margin:0 auto 56px; font-size:17px; }
+  .abstract b { font-weight:600; }
+
+  figure { margin:0 0 64px; }
+  figure svg { width:100%; height:auto; display:block; overflow:visible; }
+  figcaption { font-size:15.5px; color:var(--soft); max-width:760px; margin-top:14px; }
+  figcaption b { color:var(--ink); font-weight:600; }
+  @media (prefers-reduced-motion:no-preference) {
+    .trace { stroke-dasharray:var(--len); stroke-dashoffset:var(--len); animation:draw 2.2s cubic-bezier(.4,.1,.2,1) var(--delay) forwards; }
+    @keyframes draw { to { stroke-dashoffset:0; } }
+  }
+
+  /* body with margin notes */
+  .body { max-width:900px; margin:0 auto; padding-right:250px; }
+
+  .note { float:right; clear:right; width:190px; margin:4px -250px 8px 0; font:400 13.5px/1.45 var(--sans); color:var(--soft); }
+  .note b { color:var(--ink); font-weight:500; display:block; }
+  h2 { font-weight:600; font-size:22px; margin:48px 0 10px; }
+  h3 { font-weight:400; font-style:italic; font-size:19px; margin:26px 0 4px; }
+  h2 .n, h3 .n { font-style:normal; margin-right:10px; }
+  h2 .n { color:var(--soft); font-weight:400; }
+  p { margin:0 0 14px; }
+  .k { display:inline-block; width:9px; height:9px; border-radius:50%; margin-right:6px; vertical-align:1px; }
+  .eq { display:flex; align-items:center; justify-content:center; gap:40px; margin:18px 0 22px; font-size:22px; }
+  .eq .no { font-size:16px; color:var(--soft); }
+  math { font-family:"STIX Two Math","STIX Two Text",serif; }
+
+  table { border-collapse:collapse; width:100%; font:400 15px/1.45 var(--sans); margin:10px 0 6px; }
+  caption { caption-side:top; text-align:left; font:400 15.5px var(--serif); color:var(--soft); padding-bottom:8px; }
+  caption b { color:var(--ink); font-weight:600; }
+  th { text-align:left; font-weight:500; border-top:1.5px solid var(--ink); border-bottom:1px solid var(--ink); padding:7px 12px 7px 0; }
+  td { padding:9px 12px 9px 0; vertical-align:top; border-bottom:1px solid var(--rule); }
+  tr:last-child td { border-bottom:1.5px solid var(--ink); }
+  td:first-child { white-space:nowrap; color:var(--soft); font-variant-numeric:tabular-nums; }
+
+  .ack p { font-style:italic; }
+  .refs { list-style:none; padding:0; margin:0; font-size:16.5px; }
+  .refs li { display:grid; grid-template-columns:36px 1fr; margin-bottom:6px; }
+  .flash { animation:flash 1.6s ease-out; }
+  @keyframes flash { 0%,30% { background:rgba(176,127,0,.14); } 100% { background:transparent; } }
+  [id^="ev-"] { scroll-margin-top:120px; }
+
+  @media print {
+    @page { margin:14mm 16mm; }
+    body { background:#fff; font-size:11pt; line-height:1.45; }
+    .doc { padding:0; max-width:none; }
+    .running, .title .links { display:none; }
+    .title { padding:0 0 10pt; }
+    .title h1 { font-size:30pt; margin-bottom:4pt; }
+    .abstract { margin-bottom:14pt; font-size:10.5pt; }
+    figure { margin-bottom:14pt; break-inside:avoid; }
+    figcaption { font-size:9pt; }
+    .lbl { font-size:11px !important; }
+    .body { max-width:none; padding-right:150px; }
+    .note { width:130px; margin-right:-150px; font-size:8.5pt; }
+    h2 { margin:16pt 0 4pt; font-size:13pt; break-after:avoid; }
+    h3 { margin:10pt 0 2pt; font-size:11pt; break-after:avoid; }
+    .eq { margin:6pt 0; font-size:13pt; }
+    table { font-size:9.5pt; break-inside:avoid; }
+    a { color:var(--ink); }
+    .refs a::after { content:" (" attr(href) ")"; color:var(--soft); font-size:9pt; }
+  }
+
+  @media (max-width:760px) {
+    .body { padding-right:0; }
+    .note { float:none; width:auto; margin:-4px 0 10px; }
+    .lbl { display:none; }
+    table, thead, tbody, tr, td { display:block; } thead { display:none; }
+    td { border:0; padding:2px 0; } tr { border-bottom:1px solid var(--rule); padding:10px 0; }
+  }
+</style>
+</head>
+<body>
+<div class="doc">
+  <div class="running"><a href="https://roobinseo.com">← roobinseo.com</a><span>Résumé, revised Nov 2026</span></div>
+
+  <header class="title">
+    <h1>Robin Seo</h1>
+    <p class="aff">Department of Physics, University of California, Berkeley</p>
+    <div class="links"><a href="#refs">Contact</a><button type="button" class="linkbtn" onclick="print()">Save as PDF</button><a href="https://www.linkedin.com/in/robin-seo-/">LinkedIn</a></div>
+  </header>
+
+  <div class="abstract">
+    <p><b>Abstract.</b> I am a theoretical physics and mathematics student at UC Berkeley, with a strong interest in neural networks and the physics behind them. I have applied both in research with NASA-funded teams, lead science on a lunar mission concept, write production software for automotive suppliers, and help run two food businesses. I am looking for research collaborations in theoretical physics and neural networks that lead toward graduate research.</p>
+  </div>
+
+  <figure>
+    <svg id="fig1" role="img" aria-label="Stacked plot of research, engineering, and venture activity from May 2024 to now"></svg>
+    <figcaption><b>Figure 1.</b> Activity from May 2024 to the present, plotted the way multi-instrument spacecraft data is. Channel (a) is research, (b) engineering, (c) ventures and teaching. Each peak marks a project or role starting; select one to jump to it in the text.</figcaption>
+  </figure>
+
+  <div class="body">
+    <p class="note"><b>Channel (a)</b><span class="k" style="background:var(--a)"></span>gold trace</p>
+    <h2><span class="n">1</span>Research</h2>
+
+    <p class="note"><b>Sep 2025 – Aug 2026</b>Space Sciences Lab, Berkeley</p>
+    <h3 id="ev-ssl"><span class="n">1.1</span>Energetic particles at the Space Sciences Laboratory</h3>
+    <p>I built an orbit and SEP-flux visualization tool that pulls spacecraft ephemeris from SPICE kernels, so particle-flux peaks can be read against where the spacecraft actually was. Before that, I ran multi-instrument time-series analysis on MAVEN data to identify flare-associated flux peaks.</p>
+
+    <p class="note"><b>Sep 2026 – present</b>NASA COFFIES DRIVE Science Center</p>
+    <h3 id="ev-coffies"><span class="n">1.2</span>AI-assisted heliophysics</h3>
+    <p>Research assistant on ButterflAI 2.0, led by Andrés Muñoz-Jaramillo.</p>
+
+    <p class="note"><b>May 2026 – present</b>NASA L'SPACE</p>
+    <h3 id="ev-mca"><span class="n">1.3</span>Lunar volatiles in permanently shadowed regions</h3>
+    <p id="ev-npwee">As chief scientist on a mission concept, I'm studying volatile release and depth profiling of lunar regolith. Earlier, as principal investigator, I led a proposal combining orbital sensors in a Bayesian framework to detect subsurface water ice, and later chaired a NASA proposal review panel.</p>
+
+    <p class="note"><b>Oct 2024 – May 2025</b>Independent, with E. Pfauth</p>
+    <h3 id="ev-tet2"><span class="n">1.4</span>Minima of finite tetration</h3>
+    <p id="ev-tet1">For the power tower of height <i>n</i>, I tracked how its minimum moves as <i>n</i> grows:</p>
+    <div class="eq">
+      <math display="block"><msub><mi>x</mi><mtext>min</mtext></msub><mo>(</mo><mi>n</mi><mo>)</mo><mo>=</mo><munder><mrow><mi>arg</mi><mo>&#x2061;</mo><mi>min</mi></mrow><mrow><mi>x</mi><mo>&gt;</mo><mn>0</mn></mrow></munder><msup><mspace width="0"/><mi>n</mi></msup><mi>x</mi><mo>,</mo><mspace width="1em"/><msup><mspace width="0"/><mi>n</mi></msup><mi>x</mi><mo>=</mo><msup><mi>x</mi><msup><mi>x</mi><msup><mo>&#x22F0;</mo><mi>x</mi></msup></msup></msup></math>
+      <span class="no">(1)</span>
+    </div>
+    <p>Numerical root-finding shows power-law and exponential fits to (1) both break down, and the minima line up with critical points of structures like <i>x<sup>x</sup></i> = <i>y<sup>y</sup></i>.</p>
+
+    <p class="note"><b>Apr 2025</b></p>
+    <h3 id="ev-rod"><span class="n">1.5</span>Inertia tensor of a deformable rod</h3>
+    <p>An analytical and numerical treatment of an inertia tensor that evolves as the body's mass distribution changes.</p>
+
+    <p class="note"><b>May 2024</b></p>
+    <h3 id="ev-gauss"><span class="n">1.6</span>The Gaussian integral by Feynman's technique</h3>
+    <p>Differentiating under the integral sign instead of switching to polar coordinates:</p>
+    <div class="eq">
+      <math display="block"><msubsup><mo>&#x222B;</mo><mrow><mo>&#x2212;</mo><mi>&#x221E;</mi></mrow><mi>&#x221E;</mi></msubsup><msup><mi>e</mi><mrow><mo>&#x2212;</mo><msup><mi>x</mi><mn>2</mn></msup></mrow></msup><mspace width="0.2em"/><mi>d</mi><mi>x</mi><mo>=</mo><mo>&#x221A;</mo><mi>&#x3C0;</mi></math>
+      <span class="no">(2)</span>
+    </div>
+
+    <p class="note"><b>Channel (b)</b><span class="k" style="background:var(--b)"></span>blue trace</p>
+    <h2><span class="n">2</span>Engineering</h2>
+    <table>
+      <caption><b>Table 1.</b> Engineering roles and projects.</caption>
+      <thead><tr><th>Period</th><th>Role</th><th>Outcome</th></tr></thead>
+      <tbody>
+        <tr id="ev-meimei"><td>Oct 2026 –</td><td>Builder, AI restaurant platform</td><td>Mei Mei assistant flags operational anomalies across POS, staffing and finance</td></tr>
+        <tr id="ev-hanon"><td>Jun 2026 –</td><td>Software engineer, Hanon Systems</td><td>LLM integration in data program; $11.5M recovery identified</td></tr>
+        <tr id="ev-hirsch"><td>May 2026 –</td><td>Software engineer, Hirschmann</td><td>Automated RF analysis for GM31XX sharkfin antenna</td></tr>
+        <tr id="ev-cnn"><td>Dec 2025</td><td>CNN from scratch, UC Berkeley</td><td>NumPy autodiff engine matched PyTorch on MNIST</td></tr>
+      </tbody>
+    </table>
+
+    <p class="note"><b>Channel (c)</b><span class="k" style="background:var(--c)"></span>green trace</p>
+    <h2><span class="n">3</span>Ventures and teaching</h2>
+    <table>
+      <caption><b>Table 2.</b> Businesses and teaching.</caption>
+      <thead><tr><th>Period</th><th>Role</th><th>Detail</th></tr></thead>
+      <tbody>
+        <tr id="ev-insta"><td>Aug 2026 –</td><td>Content creator</td><td>@itsroobinseo</td></tr>
+        <tr id="ev-express"><td>Jul 2026 –</td><td>Co-founder &amp; CEO, Express Byte</td><td>Automated food startup at Berkeley</td></tr>
+        <tr id="ev-think"><td>Jun – Sep 2026</td><td>Math instructor, Think Academy</td><td>About 2% acceptance rate</td></tr>
+        <tr id="ev-bbb"><td>Mar 2026 –</td><td>Co-owner, Bi Bim Bab</td><td>Operations, Novi, Michigan</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Acknowledgments</h2>
+    <div class="ack">
+      <p>“Robin is certainly the kind of person you'd want to work with.” Elizabeth Pfauth, Cornell University.</p>
+      <p>“I'm continually inspired by the creativity and perseverance shown in finding solutions to challenges.” Kiwan Seo, Hanon Systems.</p>
+    </div>
+
+    <h2 id="refs">References</h2>
+    <ol class="refs">
+      <li><span>[1]</span><a href="https://www.roobinseo.com/scheduling">Book a call with me</a></li>
+      <li><span>[2]</span><a href="https://www.linkedin.com/in/robin-seo-/">LinkedIn, robin-seo-</a></li>
+      <li><span>[3]</span><a href="https://roobinseo.com">roobinseo.com, everything else I'm building</a></li>
+      <li><span>[4]</span><span><a href="https://www.youtube.com/@roobin_seo">YouTube</a> and <a href="https://www.instagram.com/roobin_seo/">Instagram</a></span></li>
+    </ol>
+  </div>
+</div>
+<script type="module">
+  import { drawStack } from './plot.js';
+  const cs = getComputedStyle(document.documentElement), v = n => cs.getPropertyValue(n).trim();
+  drawStack(document.getElementById('fig1'), {
+    colors: [v('--a'), v('--b'), v('--c')], ink: v('--ink'), soft: v('--soft'), grid: v('--rule'), paper: v('--paper'),
+    serif: v('--serif'), sans: v('--sans'), ph: 110,
+    onPick: e => { const t = document.getElementById('ev-' + e.id); if (!t) return; t.classList.remove('flash'); void t.offsetWidth; t.classList.add('flash'); t.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+  });
+</script>
+</body>
+</html>
