@@ -81,6 +81,7 @@
   .fbar { display:flex; height:24px; border:1px solid var(--rule); margin-top:12px; }
   .fbar span { display:flex; align-items:center; padding:0 8px; font:500 12.5px var(--sans); color:#fff; overflow:hidden; white-space:nowrap; min-width:0; }
 
+  code { font-size:.86em; font-family:ui-monospace, Consolas, monospace; }
   .ack p { font-style:italic; }
   .refs { list-style:none; padding:0; margin:0; font-size:16.5px; }
   .refs li { display:grid; grid-template-columns:36px 1fr; margin-bottom:6px; }
@@ -123,7 +124,7 @@
 </head>
 <body>
 <div class="doc">
-  <div class="running"><a href="https://roobinseo.com">← roobinseo.com</a><span>Résumé, revised Nov 2026</span></div>
+  <div class="running"><a href="https://roobinseo.com">← roobinseo.com</a><span>Résumé, revised Dec 2026</span></div>
 
   <header class="title">
     <h1>Robin Seo</h1>
@@ -146,7 +147,7 @@
 
     <p class="note"><b>Sep 2025 – Aug 2026</b>Space Sciences Lab, Berkeley</p>
     <h3 id="ev-ssl"><span class="n">1.1</span>Energetic particles at the Space Sciences Laboratory</h3>
-    <p>I built an orbit and SEP-flux visualization tool that pulls spacecraft ephemeris from SPICE kernels, so particle-flux peaks can be read against where the spacecraft actually was. Before that, I ran multi-instrument time-series analysis on MAVEN data to identify flare-associated flux peaks.</p>
+    <p>I analyzed about 10–20 solar energetic particle (SEP) and flare event windows in MAVEN SEP and EUVM observations to characterize particle-flux enhancements around Mars. I built an orbit and SEP-flux visualization tool in Python and <code>mavenpy</code> that pulls spacecraft ephemeris from SPICE kernels, so flux peaks can be read against where the spacecraft actually was. My Python and IDL workflows for multi-instrument time series identify flare-associated flux peaks and test their correlation with GOES X-ray and Solar Orbiter STIX observations.</p>
 
     <p class="note"><b>Sep 2026 – present</b>NASA COFFIES DRIVE Science Center</p>
     <h3 id="ev-coffies"><span class="n">1.2</span>AI-assisted heliophysics</h3>
@@ -154,10 +155,14 @@
 
     <p class="note"><b>May 2026 – present</b>NASA L'SPACE</p>
     <h3 id="ev-mca"><span class="n">1.3</span>Lunar volatiles in permanently shadowed regions</h3>
-    <p id="ev-npwee">As chief scientist on a mission concept, I'm studying volatile release and depth profiling of lunar regolith. Earlier, as principal investigator, I led a proposal combining orbital sensors in a Bayesian framework to detect subsurface water ice, and later chaired a NASA proposal review panel.</p>
+    <p id="ev-npwee">As principal investigator in summer 2026, I led a multidisciplinary team building a Bayesian framework that fuses four orbital instruments, LEND, Mini-RF, Diviner and LOLA, to detect subsurface water ice in permanently shadowed regions. Fusing them separates real ice signatures from single-sensor false positives; our targets were over 90% detection confidence and at least 50% fewer false positives than any one sensor alone. I then chaired a NASA proposal review panel. Since August 2026, as chief scientist on a mission concept, I'm studying volatile release and depth profiling of lunar regolith.</p>
+
+    <p class="note"><b>Jan – May 2026</b>The Herr Lab, UC Berkeley</p>
+    <h3 id="ev-herr"><span class="n">1.4</span>Microfabricated glass devices</h3>
+    <p>Research assistant in a bioengineering lab, developing fabrication-compatible handling and regeneration protocols for glass-based microfabricated devices.</p>
 
     <p class="note"><b>Oct 2024 – May 2025</b>Independent, with E. Pfauth</p>
-    <h3 id="ev-tet2"><span class="n">1.4</span>Minima of finite tetration</h3>
+    <h3 id="ev-tet2"><span class="n">1.5</span>Minima of finite tetration</h3>
     <p id="ev-tet1">For the power tower of height <i>n</i>, I tracked how its minimum moves as <i>n</i> grows:</p>
     <div class="eq">
       <math display="block"><msub><mi>x</mi><mtext>min</mtext></msub><mo>(</mo><mi>n</mi><mo>)</mo><mo>=</mo><munder><mrow><mi>arg</mi><mo>&#x2061;</mo><mi>min</mi></mrow><mrow><mi>x</mi><mo>&gt;</mo><mn>0</mn></mrow></munder><msup><mspace width="0"/><mi>n</mi></msup><mi>x</mi><mo>,</mo><mspace width="1em"/><msup><mspace width="0"/><mi>n</mi></msup><mi>x</mi><mo>=</mo><msup><mi>x</mi><msup><mi>x</mi><msup><mo>&#x22F0;</mo><mi>x</mi></msup></msup></msup></math>
@@ -171,11 +176,11 @@
     </figure>
 
     <p class="note"><b>Apr 2025</b></p>
-    <h3 id="ev-rod"><span class="n">1.5</span>Inertia tensor of a deformable rod</h3>
+    <h3 id="ev-rod"><span class="n">1.6</span>Inertia tensor of a deformable rod</h3>
     <p>An analytical and numerical treatment of an inertia tensor that evolves as the body's mass distribution changes.</p>
 
     <p class="note"><b>May 2024</b></p>
-    <h3 id="ev-gauss"><span class="n">1.6</span>The Gaussian integral by Feynman's technique</h3>
+    <h3 id="ev-gauss"><span class="n">1.7</span>The Gaussian integral by Feynman's technique</h3>
     <p>Differentiating under the integral sign instead of switching to polar coordinates:</p>
     <div class="eq">
       <math display="block"><msubsup><mo>&#x222B;</mo><mrow><mo>&#x2212;</mo><mi>&#x221E;</mi></mrow><mi>&#x221E;</mi></msubsup><msup><mi>e</mi><mrow><mo>&#x2212;</mo><msup><mi>x</mi><mn>2</mn></msup></mrow></msup><mspace width="0.2em"/><mi>d</mi><mi>x</mi><mo>=</mo><mo>&#x221A;</mo><mi>&#x3C0;</mi></math>
@@ -195,9 +200,9 @@
       <thead><tr><th>Period</th><th>Role</th><th>Outcome</th></tr></thead>
       <tbody>
         <tr id="ev-meimei"><td>Oct 2026 –</td><td>Builder, AI restaurant platform</td><td>Mei Mei assistant flags operational anomalies across POS, staffing and finance</td></tr>
-        <tr id="ev-hanon"><td>Jun 2026 –</td><td>Software engineer, Hanon Systems</td><td>LLM integration in data program; $11.5M recovery identified</td></tr>
-        <tr id="ev-hirsch"><td>May 2026 –</td><td>Software engineer, Hirschmann</td><td>Automated RF analysis for GM31XX sharkfin antenna</td></tr>
-        <tr id="ev-cnn"><td>Dec 2025</td><td>CNN from scratch, UC Berkeley</td><td>NumPy autodiff engine matched PyTorch on MNIST</td></tr>
+        <tr id="ev-hirsch"><td>Sep 2026 –</td><td>Software engineering intern, Hirschmann</td><td>Built HAMAT, a PyQt6 app for RF antenna test data: reports in 5–7 minutes instead of about 120, about 83% of repetitive processing automated, machine learning flags invalid measurements; supports a General Motors antenna program</td></tr>
+        <tr id="ev-hanon"><td>Jun 2026 –</td><td>Full-stack developer, Hanon Systems</td><td>Main internal Python app for about $130M a year of tariff spend across 400K+ customs and broker records; LLM interface for plain-English queries; migrated SQLite to PostgreSQL; $11.5M recovery identified</td></tr>
+        <tr id="ev-cnn"><td>Aug 2025 – Jan 2026</td><td>Machine learning engineer, UC Berkeley</td><td>Autodiff and backpropagation engine from scratch (convolutional and fully connected layers, ReLU, SGD, Adam); matched a PyTorch twin on MNIST with identical architecture, initialization and hyperparameters</td></tr>
       </tbody>
     </table>
 
@@ -209,10 +214,16 @@
       <tbody>
         <tr id="ev-insta"><td>Aug 2026 –</td><td>Content creator</td><td>@itsroobinseo</td></tr>
         <tr id="ev-express"><td>Jul 2026 –</td><td>Co-founder &amp; CEO, Express Byte</td><td>Automated food startup at Berkeley</td></tr>
-        <tr id="ev-think"><td>Jun – Sep 2026</td><td>Math instructor, Think Academy</td><td>About 2% acceptance rate</td></tr>
-        <tr id="ev-bbb"><td>Mar 2026 –</td><td>Co-owner, Bi Bim Bab</td><td>Operations, Novi, Michigan</td></tr>
+        <tr id="ev-think"><td>Jun 2026 –</td><td>Math instructor, Think Academy</td><td>About 2% acceptance rate</td></tr>
+        <tr id="ev-bbb"><td>Mar 2026 –</td><td>Co-owner, Bi Bim Bab</td><td>Korean barbecue in Novi, Michigan; monthly sales up about 20% through promotions</td></tr>
       </tbody>
     </table>
+
+    <h2 id="ev-edu"><span class="n">4</span>Education and skills</h2>
+    <p><b>B.A. Physics</b>, University of California, Berkeley, expected May 2028. GPA 3.91.</p>
+    <p><i>Coursework.</i> Physics: classical mechanics, electromagnetism, quantum mechanics, statistical physics, thermodynamics, computational physics. Mathematics: multivariable calculus, linear algebra, abstract linear algebra, differential equations, numerical analysis.</p>
+    <p><i>Tools.</i> Python (NumPy, Pandas, Matplotlib, PyQt6, <code>mavenpy</code>), C/C++, SQL, Java, MATLAB, IDL, JavaScript, LaTeX; Git, Jupyter, PostgreSQL, SQLite, Siemens NX, Dewesoft.</p>
+    <p><i>Certifications.</i> Siemens NX Design Associate (2026); Google Advanced Data Analytics (2025); MathWorks Practical Data Science with MATLAB (2024); IBM Data Science (2024).</p>
 
     <h2>Acknowledgments</h2>
     <div class="ack">
