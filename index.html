@@ -70,6 +70,17 @@
   tr:last-child td { border-bottom:1.5px solid var(--ink); }
   td:first-child { white-space:nowrap; color:var(--soft); font-variant-numeric:tabular-nums; }
 
+  /* interactive figures inside entries */
+  .figi { margin:20px 0 30px; }
+  .figi canvas { width:100%; height:280px; display:block; touch-action:pan-y; }
+  .figi figcaption { margin-top:10px; }
+  .figctl { display:flex; align-items:center; gap:8px 12px; flex-wrap:wrap; font:400 14px var(--sans); color:var(--soft); margin-top:10px; }
+  .figctl input { flex:1; min-width:160px; accent-color:var(--a); height:26px; }
+  .figctl output { font:400 20px var(--serif); color:var(--ink); min-width:2.6ch; text-align:right; font-variant-numeric:tabular-nums; }
+  .figread { flex-basis:100%; font:400 15px var(--serif); }
+  .fbar { display:flex; height:24px; border:1px solid var(--rule); margin-top:12px; }
+  .fbar span { display:flex; align-items:center; padding:0 8px; font:500 12.5px var(--sans); color:#fff; overflow:hidden; white-space:nowrap; min-width:0; }
+
   .ack p { font-style:italic; }
   .refs { list-style:none; padding:0; margin:0; font-size:16.5px; }
   .refs li { display:grid; grid-template-columns:36px 1fr; margin-bottom:6px; }
@@ -88,6 +99,8 @@
     figure { margin-bottom:14pt; break-inside:avoid; }
     figcaption { font-size:9pt; }
     .lbl { font-size:11px !important; }
+    .figctl label, .figctl input, .figctl output { display:none; }
+    .figi { break-inside:avoid; margin:8pt 0; } .figi canvas { height:200px; }
     .body { max-width:none; padding-right:150px; }
     .note { width:130px; margin-right:-150px; font-size:8.5pt; }
     h2 { margin:16pt 0 4pt; font-size:13pt; break-after:avoid; }
@@ -102,6 +115,7 @@
     .body { padding-right:0; }
     .note { float:none; width:auto; margin:-4px 0 10px; }
     .lbl { display:none; }
+    .figi canvas { height:230px; }
     table, thead, tbody, tr, td { display:block; } thead { display:none; }
     td { border:0; padding:2px 0; } tr { border-bottom:1px solid var(--rule); padding:10px 0; }
   }
@@ -149,7 +163,12 @@
       <math display="block"><msub><mi>x</mi><mtext>min</mtext></msub><mo>(</mo><mi>n</mi><mo>)</mo><mo>=</mo><munder><mrow><mi>arg</mi><mo>&#x2061;</mo><mi>min</mi></mrow><mrow><mi>x</mi><mo>&gt;</mo><mn>0</mn></mrow></munder><msup><mspace width="0"/><mi>n</mi></msup><mi>x</mi><mo>,</mo><mspace width="1em"/><msup><mspace width="0"/><mi>n</mi></msup><mi>x</mi><mo>=</mo><msup><mi>x</mi><msup><mi>x</mi><msup><mo>&#x22F0;</mo><mi>x</mi></msup></msup></msup></math>
       <span class="no">(1)</span>
     </div>
-    <p>Numerical root-finding shows power-law and exponential fits to (1) both break down, and the minima line up with critical points of structures like <i>x<sup>x</sup></i> = <i>y<sup>y</sup></i>. <a href="https://roobinseo.com/power-tower/">Try the interactive version.</a></p>
+    <p>Numerical root-finding shows power-law and exponential fits to (1) both break down, and the minima line up with critical points of structures like <i>x<sup>x</sup></i> = <i>y<sup>y</sup></i>.</p>
+    <figure class="figi" id="fig2">
+      <canvas id="f2" role="img" aria-label="The power tower of the chosen height for x between 0 and 1.5, with the minima of even heights marked"></canvas>
+      <div class="figctl"><label for="f2n">Height <i>n</i></label><input type="range" id="f2n" min="1" max="40" value="6"><output id="f2o" for="f2n">6</output><span class="figread" id="f2r" aria-live="polite"></span></div>
+      <figcaption><b>Figure 2.</b> The height-<i>n</i> tower on 0 &lt; <i>x</i> ≤ 1.5, with shorter towers in grey. Even heights have a minimum (green), and it slides toward <i>x</i> = <i>e</i><sup>−<i>e</i></sup> as <i>n</i> grows; odd heights have none. Drag to change <i>n</i>. <a href="https://roobinseo.com/power-tower/">Full size</a></figcaption>
+    </figure>
 
     <p class="note"><b>Apr 2025</b></p>
     <h3 id="ev-rod"><span class="n">1.5</span>Inertia tensor of a deformable rod</h3>
@@ -162,7 +181,12 @@
       <math display="block"><msubsup><mo>&#x222B;</mo><mrow><mo>&#x2212;</mo><mi>&#x221E;</mi></mrow><mi>&#x221E;</mi></msubsup><msup><mi>e</mi><mrow><mo>&#x2212;</mo><msup><mi>x</mi><mn>2</mn></msup></mrow></msup><mspace width="0.2em"/><mi>d</mi><mi>x</mi><mo>=</mo><mo>&#x221A;</mo><mi>&#x3C0;</mi></math>
       <span class="no">(2)</span>
     </div>
-    <p><a href="https://roobinseo.com/gaussian/">Try the interactive version.</a></p>
+    <figure class="figi" id="fig3">
+      <canvas id="f3" role="img" aria-label="Left: the bell curve with the area from 0 to t shaded. Right: the helper curve with its area shaded."></canvas>
+      <div class="fbar" aria-hidden="true"><span id="f3f" style="background:var(--b)">F</span><span id="f3g" style="background:var(--a)">G</span></div>
+      <div class="figctl"><label for="f3t">Parameter <i>t</i></label><input type="range" id="f3t" min="0" max="3" step="0.01" value="0.6"><output id="f3o" for="f3t">0.60</output><span class="figread" id="f3r" aria-live="polite"></span></div>
+      <figcaption><b>Figure 3.</b> With <i>F</i>(<i>t</i>) = ∫<sub>0</sub><sup>1</sup> <i>e</i><sup>−<i>t</i>²(1+<i>x</i>²)</sup>/(1+<i>x</i>²) <i>dx</i> (blue) and <i>G</i>(<i>t</i>) = (∫<sub>0</sub><sup><i>t</i></sup> <i>e</i><sup>−<i>x</i>²</sup> <i>dx</i>)² (gold), <i>F</i>′ = −<i>G</i>′, so <i>F</i> + <i>G</i> = π/4 for every <i>t</i>. As <i>t</i> → ∞, <i>F</i> → 0, which leaves ∫<sub>0</sub><sup>∞</sup> <i>e</i><sup>−<i>x</i>²</sup> <i>dx</i> = √π/2. Drag to change <i>t</i>. <a href="https://roobinseo.com/gaussian/">Full size</a></figcaption>
+    </figure>
 
     <p class="note"><b>Channel (b)</b><span class="k" style="background:var(--b)"></span>blue trace</p>
     <h2><span class="n">2</span>Engineering</h2>
@@ -208,12 +232,19 @@
 </div>
 <script type="module">
   import { drawStack } from './plot.js';
+  import { towerFigure, gaussFigure } from './figs.js';
+  const $ = id => document.getElementById(id);
   const cs = getComputedStyle(document.documentElement), v = n => cs.getPropertyValue(n).trim();
   drawStack(document.getElementById('fig1'), {
     colors: [v('--a'), v('--b'), v('--c')], ink: v('--ink'), soft: v('--soft'), grid: v('--rule'), paper: v('--paper'),
     serif: v('--serif'), sans: v('--sans'), ph: 110,
     onPick: e => { const t = document.getElementById('ev-' + e.id); if (!t) return; t.classList.remove('flash'); void t.offsetWidth; t.classList.add('flash'); t.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
   });
+  const go = () => {
+    towerFigure({ canvas: $('f2'), slider: $('f2n'), out: $('f2o'), readout: $('f2r') });
+    gaussFigure({ canvas: $('f3'), slider: $('f3t'), out: $('f3o'), readout: $('f3r'), fbar: $('f3f'), gbar: $('f3g') });
+  };
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(go);
 </script>
 </body>
 </html>
