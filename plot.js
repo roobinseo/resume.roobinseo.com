@@ -83,7 +83,7 @@ export function drawStack(svg, o) {
       const hit = el('circle', { cx: e.px, cy: e.py, r: 14, fill: 'transparent', style: 'cursor:pointer' }, marks);
       const c = el('circle', { cx: e.px, cy: e.py, r: 5, fill: o.paper, stroke: col, 'stroke-width': 1.5, tabindex: 0, role: 'link',
         class: 'pk', 'aria-label': `(${ch.key}) ${e.label}, ${fmt(e.t)}`, style: 'cursor:pointer' }, marks);
-      e.dot = c;
+      e.dot = c; e.col = col;
       const pick = () => o.onPick && o.onPick(e, ch, k);
       c.addEventListener('click', pick); hit.addEventListener('click', pick);
       c.addEventListener('keydown', ev => { if (ev.key === 'Enter') pick(); });
@@ -100,5 +100,10 @@ export function drawStack(svg, o) {
   const nearest = t => CHANNELS.map(ch => {
     let hit = null; for (const e of ch.events) if (e.t <= t + 0.3 && t - e.t < 1.5 && (!hit || e.t > hit.t)) hit = e; return hit;
   });
-  return { x, tx, W, setCursor, nearest };
+  /* Light up the peaks of one entry (a list of ids, e.g. ['hanon']); null clears. */
+  const highlight = ids => CHANNELS.forEach(ch => ch.events.forEach(e => {
+    const on = !!ids && ids.includes(e.id);
+    e.dot.setAttribute('r', on ? 8 : 5); e.dot.setAttribute('fill', on ? e.col : o.paper);
+  }));
+  return { x, tx, W, setCursor, nearest, highlight };
 }

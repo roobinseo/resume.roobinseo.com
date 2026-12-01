@@ -99,3 +99,185 @@ export function gaussFigure({ canvas, slider, out, readout, fbar, gbar }) {
   slider.addEventListener('input', () => { t = +slider.value; draw(); });
   onResize(draw); draw();
 }
+
+/* ---------- Figure 2: Bayes' rule across four instruments (illustration) ---------- */
+export const SENSORS = [   // made-up reliabilities for illustration: P(reads "ice" | ice), P(reads "ice" | dry)
+  { name: 'LEND', what: 'neutrons: hydrogen below the surface', hit: 0.75, fa: 0.15 },
+  { name: 'Mini-RF', what: 'radar: rough rock can mimic ice', hit: 0.65, fa: 0.25 },
+  { name: 'Diviner', what: 'temperature: cold enough to trap ice', hit: 0.95, fa: 0.40 },
+  { name: 'LOLA', what: 'laser: unusually bright surface', hit: 0.60, fa: 0.15 },
+];
+const logit = p => Math.log(p / (1 - p)), sig = z => 1 / (1 + Math.exp(-z));
+export function bayesFigure({ chips, canvas, prior, priorOut, table, readout, threshold = 0.5 }) {
+  const read = SENSORS.map(() => true);
+  const step = (k, on) => on ? Math.log(SENSORS[k].hit / SENSORS[k].fa) : Math.log((1 - SENSORS[k].hit) / (1 - SENSORS[k].fa));
+  function rates(p0) {                       // exact, over all 16 combinations of readings
+    let fa = 0, det = 0;
+    for (let m = 0; m < 16; m++) {
+      let pi = 1, pd = 1, z = logit(p0);
+      SENSORS.forEach((s, k) => { const on = (m >> k) & 1; pi *= on ? s.hit : 1 - s.hit; pd *= on ? s.fa : 1 - s.fa; z += step(k, on); });
+      if (sig(z) >= threshold) { fa += pd; det += pi; }
+    }
+    return { fa, det };
+  }
+  chips.innerHTML = '';
+  SENSORS.forEach((s, k) => {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'chip';
+    b.addEventListener('click', () => { read[k] = !read[k]; draw(); });
+    chips.append(b); s.btn = b;
+  });
+  function draw() {
+    const p0 = +prior.value / 100; priorOut.textContent = Math.round(p0 * 100) + '%';
+    SENSORS.forEach((s, k) => {
+      s.btn.setAttribute('aria-pressed', read[k]);
+      s.btn.innerHTML = `<b>${s.name}</b> ${read[k] ? 'sees ice' : 'sees nothing'}<span>${s.what}</span>`;
+    });
+    // the evidence path
+    const { c, w, h } = canvasFor(canvas), P = { l: 92, r: 18, t: 12, b: 30 };
+    const sx = p => P.l + p * (w - P.l - P.r), rows = SENSORS.length + 1, rh = (h - P.t - P.b) / rows, ry = i => P.t + (i + 0.5) * rh;
+    c.strokeStyle = v('--rule'); c.lineWidth = 1;
+    [0, 0.25, 0.5, 0.75, 1].forEach(p => { c.beginPath(); c.moveTo(sx(p), P.t); c.lineTo(sx(p), h - P.b); c.stroke(); });
+    c.fillStyle = v('--soft'); c.font = `12px ${v('--sans')}`; c.textAlign = 'center';
+    [0, 0.25, 0.5, 0.75, 1].forEach(p => c.fillText(Math.round(p * 100) + '%', sx(p), h - P.b + 17));
+    c.strokeStyle = v('--ink'); c.setLineDash([4, 4]); c.beginPath(); c.moveTo(sx(threshold), P.t - 4); c.lineTo(sx(threshold), h - P.b); c.stroke(); c.setLineDash([]);
+    c.fillStyle = v('--ink'); c.textAlign = 'left'; c.font = `italic 13px ${v('--serif')}`; c.fillText('flag as ice →', sx(threshold) + 6, P.t + 6);
+    let z = logit(p0); const pts = [[p0, 'Before']];
+    SENSORS.forEach((s, k) => { z += step(k, read[k]); pts.push([sig(z), '+ ' + s.name]); });
+    c.textAlign = 'right'; c.font = `13px ${v('--sans')}`;
+    pts.forEach(([p, lab], i) => { c.fillStyle = i === rows - 1 ? v('--ink') : v('--soft'); c.fillText(lab, P.l - 12, ry(i) + 4); });
+    c.strokeStyle = v('--b'); c.lineWidth = 1.6; c.beginPath();
+    pts.forEach(([p], i) => i ? c.lineTo(sx(p), ry(i)) : c.moveTo(sx(p), ry(i))); c.stroke();
+    pts.forEach(([p], i) => {
+      const last = i === rows - 1;
+      c.fillStyle = last ? (p >= threshold ? v('--c') : v('--ink')) : v('--paper'); c.strokeStyle = last ? c.fillStyle : v('--b');
+      c.lineWidth = 1.6; c.beginPath(); c.arc(sx(p), ry(i), last ? 7 : 4.5, 0, 7); c.fill(); c.stroke();
+    });
+    const final = pts[rows - 1][0];
+    c.fillStyle = v('--ink'); c.textAlign = final > 0.85 ? 'right' : 'left'; c.font = `500 13px ${v('--sans')}`;
+    c.fillText(`${(final * 100).toFixed(final > 0.995 || final < 0.005 ? 1 : 0)}% ice`, sx(final) + (final > 0.85 ? -12 : 12), ry(rows - 1) + 4);
+    // many spots: false alarms and detections
+    const f = rates(p0), rowsHtml = SENSORS.map(s => [s.name + ' alone', s.fa, s.hit, false]).concat([['All four, fused', f.fa, f.det, true]]);
+    table.innerHTML = '<tr><th></th><th>Dry spots flagged</th><th>Icy spots caught</th></tr>' + rowsHtml.map(([n, fa, det, fused]) =>
+      `<tr${fused ? ' class="fused"' : ''}><td>${n}</td><td><i style="--w:${(fa * 100).toFixed(1)}%"></i>${(fa * 100).toFixed(1)}%</td><td><i style="--w:${(det * 100).toFixed(1)}%"></i>${(det * 100).toFixed(1)}%</td></tr>`).join('');
+    readout.textContent = `With these readings the chance of ice goes from ${Math.round(p0 * 100)}% to ${(final * 100).toFixed(1)}%, so the spot is ${final >= threshold ? '' : 'not '}flagged.`;
+  }
+  prior.addEventListener('input', draw); onResize(draw); draw();
+}
+
+/* ---------- Figure 5: two hours of reports, by hand and with HAMAT ---------- */
+export function raceFigure({ lanes, clock, button, reduce }) {
+  const HOURS = 2, MS_PER_MIN = 40;
+  const lane = el => ({ bar: el.querySelector('.prog i'), count: el.querySelector('.count'), pile: el.querySelector('.pile') });
+  const hand = lane(lanes[0]), app = lane(lanes[1]);
+  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const appTimes = []; { let t = 0; while (true) { const d = 5 + 2 * rnd(); if (t + d > HOURS * 60) break; t += d; appTimes.push(t); } }
+  let raf = null;
+  function show(min) {
+    const done = n => { let k = 0; for (const t of appTimes) if (t <= min) k++; return k; };
+    const nHand = min >= 120 ? 1 : 0, nApp = done(min);
+    hand.bar.style.width = `${Math.min(1, (min % 120) / 120 + (min >= 120 ? 1 : 0)) * 100}%`;
+    const last = appTimes.filter(t => t <= min).pop() || 0, next = appTimes.find(t => t > min);
+    app.bar.style.width = next ? `${((min - last) / (next - last)) * 100}%` : '100%';
+    hand.count.textContent = `${nHand} report${nHand === 1 ? '' : 's'}`;
+    app.count.textContent = `${nApp} report${nApp === 1 ? '' : 's'}`;
+    hand.pile.style.setProperty('--n', nHand); app.pile.style.setProperty('--n', nApp);
+    const hh = Math.floor(min / 60), mm = Math.floor(min % 60);
+    clock.textContent = `${hh}:${String(mm).padStart(2, '0')} of 2:00 hours`;
+  }
+  function run() {
+    if (raf) return;
+    if (reduce) { show(HOURS * 60); return; }
+    const start = performance.now(); button.disabled = true;
+    const tick = now => {
+      const min = Math.min(HOURS * 60, (now - start) / MS_PER_MIN); show(min);
+      if (min < HOURS * 60) raf = requestAnimationFrame(tick); else { raf = null; button.disabled = false; button.textContent = 'Run it again'; }
+    };
+    raf = requestAnimationFrame(tick);
+  }
+  button.addEventListener('click', run);
+  show(0);
+}
+
+/* ---------- Figure 6: one training step of a tiny network ---------- */
+export function backpropFigure({ canvas, buttons, readout, lossCanvas }) {
+  const x = [1.0, 0.5], y = 1, lr = 0.1;
+  let W1, b1, W2, b2, fwd = null, grad = null, phase = 'idle', hist = [];
+  function reset() { W1 = [[0.5, -0.3], [0.8, 0.2]]; b1 = [0.1, -0.1]; W2 = [0.6, -0.4]; b2 = 0.05; fwd = grad = null; phase = 'idle'; hist = []; }
+  function forward() {
+    const z = W1.map((r, j) => r[0] * x[0] + r[1] * x[1] + b1[j]), hdn = z.map(q => Math.max(0, q));
+    const out = W2[0] * hdn[0] + W2[1] * hdn[1] + b2, L = 0.5 * (out - y) ** 2;
+    fwd = { z, hdn, out, L }; grad = null; phase = 'forward';
+  }
+  function backward() {
+    if (!fwd) forward();
+    const dout = fwd.out - y;                                       // dL/d(out)
+    const dW2 = fwd.hdn.map(q => dout * q), db2 = dout;
+    const dh = W2.map(w => dout * w), dz = dh.map((g, j) => fwd.z[j] > 0 ? g : 0);   // ReLU passes gradient only where it was on
+    const dW1 = dz.map(g => [g * x[0], g * x[1]]), db1 = dz;
+    grad = { dout, dW2, db2, dW1, db1 }; phase = 'backward';
+  }
+  function update() {
+    if (!grad) backward();
+    W2 = W2.map((w, j) => w - lr * grad.dW2[j]); b2 -= lr * grad.db2;
+    W1 = W1.map((r, j) => r.map((w, i) => w - lr * grad.dW1[j][i])); b1 = b1.map((b, j) => b - lr * grad.db1[j]);
+    hist.push(fwd.L); forward(); phase = 'update';
+  }
+  const f = q => (q >= 0 ? ' ' : '') + q.toFixed(3);
+  function draw() {
+    const { c, w, h } = canvasFor(canvas);
+    const col = [w * 0.1, w * 0.45, w * 0.8], N = { x: [[col[0], h * 0.3], [col[0], h * 0.7]], h: [[col[1], h * 0.22], [col[1], h * 0.78]], o: [col[2], h * 0.5] };
+    const edge = (a, b, wgt, g, at = 0.5) => {
+      const on = phase === 'backward' && g != null;
+      c.strokeStyle = on ? v('--a') : v('--ink'); c.globalAlpha = on ? 0.35 + Math.min(0.65, Math.abs(g) * 3) : 0.45;
+      c.lineWidth = on ? 1.5 + Math.min(5, Math.abs(g) * 12) : 1 + Math.abs(wgt) * 2;
+      c.beginPath(); c.moveTo(...a); c.lineTo(...b); c.stroke(); c.globalAlpha = 1;
+      const mx = a[0] + (b[0] - a[0]) * at, my = a[1] + (b[1] - a[1]) * at;   // crossing edges meet at the middle, so input labels sit nearer the input
+      c.textAlign = 'center';
+      if (w < 520) {                     // narrow screens: one short line per edge
+        c.font = `11px ${v('--sans')}`; c.fillStyle = v('--paper'); c.fillRect(mx - 21, my - 12, 42, 16);
+        c.fillStyle = on ? v('--a') : v('--ink'); c.fillText((on ? g : wgt).toFixed(2), mx, my);
+      } else {
+        c.font = `12px ${v('--sans')}`; c.fillStyle = v('--paper'); c.fillRect(mx - 30, my - 15, 60, on ? 32 : 18);
+        c.fillStyle = v('--ink'); c.fillText(`w ${f(wgt)}`, mx, my - 2);
+        if (on) { c.fillStyle = v('--a'); c.fillText(`∂ ${f(g)}`, mx, my + 13); }
+      }
+    };
+    for (let j = 0; j < 2; j++) for (let i = 0; i < 2; i++) edge(N.x[i], N.h[j], W1[j][i], grad && grad.dW1[j][i], i === j ? 0.4 : 0.75);
+    for (let j = 0; j < 2; j++) edge(N.h[j], N.o, W2[j], grad && grad.dW2[j]);
+    const node = ([cx, cy], top, val, sub, lit) => {
+      c.fillStyle = v('--paper'); c.strokeStyle = lit ? v('--b') : v('--ink'); c.lineWidth = lit ? 2.4 : 1.2;
+      c.beginPath(); c.arc(cx, cy, 25, 0, 7); c.fill(); c.stroke();
+      const below = cy > h * 0.6;                     // lower nodes get their title underneath, clear of the edges
+      c.fillStyle = v('--ink'); c.textAlign = 'center'; c.font = `italic 13px ${v('--serif')}`; c.fillText(top, cx, below ? cy + 42 : cy - 32);
+      c.font = `500 13px ${v('--sans')}`; c.fillText(val, cx, cy + 5);
+      if (sub) { c.fillStyle = v('--soft'); c.font = `12px ${v('--sans')}`; c.fillText(sub, cx, below ? cy + 57 : cy + 44); }
+    };
+    const lit = phase === 'forward' || phase === 'update';
+    node(N.x[0], 'x₁', x[0].toFixed(1)); node(N.x[1], 'x₂', x[1].toFixed(1));
+    for (let j = 0; j < 2; j++) node(N.h[j], `h${j ? '₂' : '₁'} = ReLU`, fwd ? fwd.hdn[j].toFixed(3) : '?', fwd && fwd.z[j] <= 0 ? 'off' : '', lit);
+    node(N.o, 'output', fwd ? (Math.abs(fwd.out) < 5e-4 ? 0 : fwd.out).toFixed(3) : '?', `target ${y}`, lit);
+    c.textAlign = 'right'; c.fillStyle = v('--ink'); c.font = `500 13px ${v('--sans')}`;
+    c.fillText(fwd ? `loss = ${fwd.L.toFixed(4)}` : 'loss: not yet computed', w - 4, 16);
+    // loss history
+    const L = canvasFor(lossCanvas), pts = hist.concat(fwd ? [fwd.L] : []);
+    L.c.strokeStyle = v('--ink'); L.c.lineWidth = 1; L.c.beginPath(); L.c.moveTo(30, 6); L.c.lineTo(30, L.h - 18); L.c.lineTo(L.w - 4, L.h - 18); L.c.stroke();
+    L.c.fillStyle = v('--soft'); L.c.font = `11.5px ${v('--sans')}`; L.c.textAlign = 'right'; L.c.fillText('0.5', 26, 12); L.c.fillText('0', 26, L.h - 16);
+    L.c.textAlign = 'left'; L.c.fillText('loss after each update', 36, L.h - 4);
+    if (pts.length) {
+      const sx = i => 30 + (i + 0.5) * (L.w - 38) / Math.max(20, pts.length), sy = q => L.h - 18 - Math.min(1, q / 0.5) * (L.h - 26);
+      L.c.strokeStyle = v('--c'); L.c.lineWidth = 2; L.c.beginPath(); pts.forEach((q, i) => i ? L.c.lineTo(sx(i), sy(q)) : L.c.moveTo(sx(i), sy(q))); L.c.stroke();
+      L.c.fillStyle = v('--c'); pts.forEach((q, i) => { L.c.beginPath(); L.c.arc(sx(i), sy(q), 2.4, 0, 7); L.c.fill(); });
+    }
+    readout.textContent = ({
+      idle: () => 'Press Forward to send the input through the network.',
+      forward: () => 'Forward pass done: each node shows its value. Press Backward to send the error back.',
+      backward: () => `Backward pass done: gold numbers are ∂loss/∂w, found with the chain rule from the output back.${fwd.z.some(q => q <= 0) ? ' An off ReLU passes no gradient.' : ''}`,
+      update: () => `SGD moved every weight a step of ${lr} against its gradient. Loss is now ${fwd.L.toFixed(4)}.`,
+    })[phase]();
+  }
+  let busy = false;
+  const act = { forward, backward, update, reset,
+    train: async () => { if (busy) return; busy = true; for (let k = 0; k < 15; k++) { update(); draw(); await new Promise(r => setTimeout(r, 120)); } busy = false; } };
+  for (const [k, b] of Object.entries(buttons)) b.addEventListener('click', async () => { if (busy) return; await act[k](); draw(); });
+  reset(); onResize(draw); draw();
+}

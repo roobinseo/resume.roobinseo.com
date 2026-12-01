@@ -82,6 +82,41 @@
   .fbar span { display:flex; align-items:center; padding:0 8px; font:500 12.5px var(--sans); color:#fff; overflow:hidden; white-space:nowrap; min-width:0; }
 
   code { font-size:.86em; font-family:ui-monospace, Consolas, monospace; }
+  .chips { display:grid; grid-template-columns:repeat(4, 1fr); gap:8px; margin-bottom:12px; }
+  .chip { text-align:left; font:400 13.5px/1.35 var(--sans); color:var(--soft); background:#fff; border:1px solid var(--rule); border-radius:6px; padding:8px 10px; cursor:pointer; }
+  .chip b { color:var(--ink); font-weight:600; margin-right:4px; }
+  .chip span { display:block; font-size:12.5px; margin-top:3px; }
+  .chip[aria-pressed="true"] { border-color:var(--c); box-shadow:inset 3px 0 0 var(--c); }
+  .chip[aria-pressed="false"] { box-shadow:inset 3px 0 0 var(--rule); }
+  .chip:hover { border-color:var(--ink); }
+  .rates { width:100%; margin-top:14px; font:400 13.5px var(--sans); }
+  .rates th { font-weight:500; border-top:0; border-bottom:1px solid var(--ink); padding:4px 12px 4px 0; }
+  .rates td { padding:5px 12px 5px 0; border-bottom:1px solid var(--rule); color:var(--ink); white-space:nowrap; }
+  .rates td i { display:inline-block; height:7px; width:calc(var(--w) * 1.2); max-width:120px; background:var(--soft); border-radius:2px; margin-right:8px; vertical-align:middle; }
+  .rates tr.fused td { font-weight:600; border-bottom:1.5px solid var(--ink); }
+  .rates tr.fused td i { background:var(--c); }
+  .lanes { display:grid; gap:14px; }
+  .lane { display:grid; grid-template-columns:150px 1fr 90px; align-items:center; gap:12px; font:400 14px var(--sans); }
+  .lane b { font-weight:600; display:block; }
+  .lane small { color:var(--soft); font-size:12.5px; }
+  .prog { height:10px; background:#fff; border:1px solid var(--rule); border-radius:5px; overflow:hidden; }
+  .prog i { display:block; height:100%; width:0; background:var(--soft); }
+  .lane.app .prog i { background:var(--b); }
+  .pile { grid-column:2; height:22px; background-image:repeating-linear-gradient(90deg, var(--soft) 0 9px, transparent 9px 13px); background-size:calc(var(--n, 0) * 13px) 100%; background-repeat:no-repeat; }
+  .lane.app .pile { background-image:repeating-linear-gradient(90deg, var(--b) 0 9px, transparent 9px 13px); }
+  .count { font-variant-numeric:tabular-nums; text-align:right; }
+  .figbtns { display:flex; gap:8px; flex-wrap:wrap; }
+  .figbtns button { font:500 13.5px var(--sans); color:var(--ink); background:#fff; border:1px solid var(--rule); border-radius:16px; padding:5px 12px; cursor:pointer; }
+  .figbtns button:hover { border-color:var(--ink); }
+  .figbtns button:disabled { opacity:.5; cursor:default; }
+  .bpwrap { display:grid; grid-template-columns:1fr 220px; gap:18px; align-items:end; }
+  #f6 { height:320px; } #f6l { height:120px; }
+  .exp { font:500 12.5px var(--sans); color:var(--b); background:none; border:0; padding:0; margin-top:4px; cursor:pointer; display:block; }
+  .exp:hover { text-decoration:underline; }
+  tr.more td { padding:2px 0 12px; border-bottom:1px solid var(--rule); color:var(--ink); white-space:normal; }
+  tr.more ul { margin:0; padding-left:18px; font:400 14px/1.5 var(--sans); }
+  tr.more li { margin:3px 0; }
+  .hl { background:rgba(176,127,0,.08); }
   .ack p { font-style:italic; }
   .refs { list-style:none; padding:0; margin:0; font-size:16.5px; }
   .refs li { display:grid; grid-template-columns:36px 1fr; margin-bottom:6px; }
@@ -102,6 +137,7 @@
     .lbl { font-size:11px !important; }
     .figctl label, .figctl input, .figctl output { display:none; }
     .figi { break-inside:avoid; margin:8pt 0; } .figi canvas { height:200px; }
+    .figbtns, .exp, tr.more, .chips span { display:none !important; }
     .body { max-width:none; padding-right:150px; }
     .note { width:130px; margin-right:-150px; font-size:8.5pt; }
     h2 { margin:16pt 0 4pt; font-size:13pt; break-after:avoid; }
@@ -117,6 +153,14 @@
     .note { float:none; width:auto; margin:-4px 0 10px; }
     .lbl { display:none; }
     .figi canvas { height:230px; }
+    .chips { grid-template-columns:1fr 1fr; }
+    table.rates { display:table; } .rates tbody { display:table-row-group; } .rates tr { display:table-row; padding:0; border:0; }
+    .rates td, .rates th { display:table-cell; padding:4px 8px 4px 0; border-bottom:1px solid var(--rule); }
+    .rates td i { max-width:44px; }
+    .lane { grid-template-columns:110px 1fr 70px; }
+    .bpwrap { grid-template-columns:1fr; }
+    #f6 { height:260px; }
+    tr.more { padding:0 0 10px; }
     table, thead, tbody, tr, td { display:block; } thead { display:none; }
     td { border:0; padding:2px 0; } tr { border-bottom:1px solid var(--rule); padding:10px 0; }
   }
@@ -157,6 +201,14 @@
     <h3 id="ev-mca"><span class="n">1.3</span>Lunar volatiles in permanently shadowed regions</h3>
     <p id="ev-npwee">As principal investigator in summer 2026, I led a multidisciplinary team building a Bayesian framework that fuses four orbital instruments, LEND, Mini-RF, Diviner and LOLA, to detect subsurface water ice in permanently shadowed regions. Fusing them separates real ice signatures from single-sensor false positives; our targets were over 90% detection confidence and at least 50% fewer false positives than any one sensor alone. I then chaired a NASA proposal review panel. Since August 2026, as chief scientist on a mission concept, I'm studying volatile release and depth profiling of lunar regolith.</p>
 
+    <figure class="figi" id="fig2">
+      <div class="chips" id="f2c" aria-label="Instrument readings; select one to flip it"></div>
+      <canvas id="f2" style="height:220px" role="img" aria-label="How the chance of ice changes as each instrument's reading is added"></canvas>
+      <div class="figctl"><label for="f2p">Chance of ice before looking</label><input type="range" id="f2p" min="5" max="50" value="20"><output id="f2po" for="f2p">20%</output><span class="figread" id="f2r" aria-live="polite"></span></div>
+      <table class="rates" id="f2t" aria-label="False alarms and detections for each instrument alone and for all four fused"></table>
+      <figcaption><b>Figure 2.</b> Bayes' rule, the idea behind the ice framework above. Each reading multiplies the odds of ice by how much more often that instrument gives it over ice than over dry ground. Select a reading to flip it. Over many spots, fusing all four catches about as much ice as the best single instrument with far fewer false alarms. The reliabilities here are made up for illustration and assume the instruments err independently; they are not mission values.</figcaption>
+    </figure>
+
     <p class="note"><b>Jan – May 2026</b>The Herr Lab, UC Berkeley</p>
     <h3 id="ev-herr"><span class="n">1.4</span>Microfabricated glass devices</h3>
     <p>Research assistant in a bioengineering lab, developing fabrication-compatible handling and regeneration protocols for glass-based microfabricated devices.</p>
@@ -169,10 +221,10 @@
       <span class="no">(1)</span>
     </div>
     <p>Numerical root-finding shows power-law and exponential fits to (1) both break down, and the minima line up with critical points of structures like <i>x<sup>x</sup></i> = <i>y<sup>y</sup></i>.</p>
-    <figure class="figi" id="fig2">
-      <canvas id="f2" role="img" aria-label="The power tower of the chosen height for x between 0 and 1.5, with the minima of even heights marked"></canvas>
-      <div class="figctl"><label for="f2n">Height <i>n</i></label><input type="range" id="f2n" min="1" max="40" value="6"><output id="f2o" for="f2n">6</output><span class="figread" id="f2r" aria-live="polite"></span></div>
-      <figcaption><b>Figure 2.</b> The height-<i>n</i> tower on 0 &lt; <i>x</i> ≤ 1.5, with shorter towers in grey. Even heights have a minimum (green), and it slides toward <i>x</i> = <i>e</i><sup>−<i>e</i></sup> as <i>n</i> grows; odd heights have none. Drag to change <i>n</i>. <a href="https://roobinseo.com/power-tower/">Full size</a></figcaption>
+    <figure class="figi" id="fig3">
+      <canvas id="f3" role="img" aria-label="The power tower of the chosen height for x between 0 and 1.5, with the minima of even heights marked"></canvas>
+      <div class="figctl"><label for="f3n">Height <i>n</i></label><input type="range" id="f3n" min="1" max="40" value="6"><output id="f3o" for="f3n">6</output><span class="figread" id="f3r" aria-live="polite"></span></div>
+      <figcaption><b>Figure 3.</b> The height-<i>n</i> tower on 0 &lt; <i>x</i> ≤ 1.5, with shorter towers in grey. Even heights have a minimum (green), and it slides toward <i>x</i> = <i>e</i><sup>−<i>e</i></sup> as <i>n</i> grows; odd heights have none. Drag to change <i>n</i>. <a href="https://roobinseo.com/power-tower/">Full size</a></figcaption>
     </figure>
 
     <p class="note"><b>Apr 2025</b></p>
@@ -186,11 +238,11 @@
       <math display="block"><msubsup><mo>&#x222B;</mo><mrow><mo>&#x2212;</mo><mi>&#x221E;</mi></mrow><mi>&#x221E;</mi></msubsup><msup><mi>e</mi><mrow><mo>&#x2212;</mo><msup><mi>x</mi><mn>2</mn></msup></mrow></msup><mspace width="0.2em"/><mi>d</mi><mi>x</mi><mo>=</mo><mo>&#x221A;</mo><mi>&#x3C0;</mi></math>
       <span class="no">(2)</span>
     </div>
-    <figure class="figi" id="fig3">
-      <canvas id="f3" role="img" aria-label="Left: the bell curve with the area from 0 to t shaded. Right: the helper curve with its area shaded."></canvas>
-      <div class="fbar" aria-hidden="true"><span id="f3f" style="background:var(--b)">F</span><span id="f3g" style="background:var(--a)">G</span></div>
-      <div class="figctl"><label for="f3t">Parameter <i>t</i></label><input type="range" id="f3t" min="0" max="3" step="0.01" value="0.6"><output id="f3o" for="f3t">0.60</output><span class="figread" id="f3r" aria-live="polite"></span></div>
-      <figcaption><b>Figure 3.</b> With <i>F</i>(<i>t</i>) = ∫<sub>0</sub><sup>1</sup> <i>e</i><sup>−<i>t</i>²(1+<i>x</i>²)</sup>/(1+<i>x</i>²) <i>dx</i> (blue) and <i>G</i>(<i>t</i>) = (∫<sub>0</sub><sup><i>t</i></sup> <i>e</i><sup>−<i>x</i>²</sup> <i>dx</i>)² (gold), <i>F</i>′ = −<i>G</i>′, so <i>F</i> + <i>G</i> = π/4 for every <i>t</i>. As <i>t</i> → ∞, <i>F</i> → 0, which leaves ∫<sub>0</sub><sup>∞</sup> <i>e</i><sup>−<i>x</i>²</sup> <i>dx</i> = √π/2. Drag to change <i>t</i>. <a href="https://roobinseo.com/gaussian/">Full size</a></figcaption>
+    <figure class="figi" id="fig4">
+      <canvas id="f4" role="img" aria-label="Left: the bell curve with the area from 0 to t shaded. Right: the helper curve with its area shaded."></canvas>
+      <div class="fbar" aria-hidden="true"><span id="f4f" style="background:var(--b)">F</span><span id="f4g" style="background:var(--a)">G</span></div>
+      <div class="figctl"><label for="f4t">Parameter <i>t</i></label><input type="range" id="f4t" min="0" max="3" step="0.01" value="0.6"><output id="f4o" for="f4t">0.60</output><span class="figread" id="f4r" aria-live="polite"></span></div>
+      <figcaption><b>Figure 4.</b> With <i>F</i>(<i>t</i>) = ∫<sub>0</sub><sup>1</sup> <i>e</i><sup>−<i>t</i>²(1+<i>x</i>²)</sup>/(1+<i>x</i>²) <i>dx</i> (blue) and <i>G</i>(<i>t</i>) = (∫<sub>0</sub><sup><i>t</i></sup> <i>e</i><sup>−<i>x</i>²</sup> <i>dx</i>)² (gold), <i>F</i>′ = −<i>G</i>′, so <i>F</i> + <i>G</i> = π/4 for every <i>t</i>. As <i>t</i> → ∞, <i>F</i> → 0, which leaves ∫<sub>0</sub><sup>∞</sup> <i>e</i><sup>−<i>x</i>²</sup> <i>dx</i> = √π/2. Drag to change <i>t</i>. <a href="https://roobinseo.com/gaussian/">Full size</a></figcaption>
     </figure>
 
     <p class="note"><b>Channel (b)</b><span class="k" style="background:var(--b)"></span>blue trace</p>
@@ -200,11 +252,47 @@
       <thead><tr><th>Period</th><th>Role</th><th>Outcome</th></tr></thead>
       <tbody>
         <tr id="ev-meimei"><td>Oct 2026 –</td><td>Builder, AI restaurant platform</td><td>Mei Mei assistant flags operational anomalies across POS, staffing and finance</td></tr>
-        <tr id="ev-hirsch"><td>Sep 2026 –</td><td>Software engineering intern, Hirschmann</td><td>Built HAMAT, a PyQt6 app for RF antenna test data: reports in 5–7 minutes instead of about 120, about 83% of repetitive processing automated, machine learning flags invalid measurements; supports a General Motors antenna program</td></tr>
-        <tr id="ev-hanon"><td>Jun 2026 –</td><td>Full-stack developer, Hanon Systems</td><td>Main internal Python app for about $130M a year of tariff spend across 400K+ customs and broker records; LLM interface for plain-English queries; migrated SQLite to PostgreSQL; $11.5M recovery identified</td></tr>
-        <tr id="ev-cnn"><td>Aug 2025 – Jan 2026</td><td>Machine learning engineer, UC Berkeley</td><td>Autodiff and backpropagation engine from scratch (convolutional and fully connected layers, ReLU, SGD, Adam); matched a PyTorch twin on MNIST with identical architecture, initialization and hyperparameters</td></tr>
+        <tr id="ev-hirsch"><td>Sep 2026 –</td><td>Software engineering intern, Hirschmann</td><td>HAMAT: antenna test reports in 5–7 minutes instead of about 120<button type="button" class="exp" aria-expanded="false" aria-controls="x-hirsch">Details</button></td></tr>
+        <tr class="more" id="x-hirsch" hidden><td colspan="3"><ul>
+          <li>Built HAMAT, a PyQt6 desktop app that processes RF antenna test data and generates PDF and Excel reports automatically.</li>
+          <li>Cut turnaround per report from about 120 minutes to 5–7 (about 95%) and automated about 83% of repetitive processing.</li>
+          <li>Machine learning classifies measurement quality during parsing and flags invalid or anomalous data before it reaches a report.</li>
+          <li>Faster certification reports for customer review, supporting a General Motors antenna program. See <a href="#fig5">Figure 5</a>.</li>
+        </ul></td></tr>
+        <tr id="ev-hanon"><td>Jun 2026 –</td><td>Full-stack developer, Hanon Systems</td><td>Tariff analytics over about $130M a year; $11.5M recovery identified<button type="button" class="exp" aria-expanded="false" aria-controls="x-hanon">Details</button></td></tr>
+        <tr class="more" id="x-hanon" hidden><td colspan="3"><ul>
+          <li>Built the main internal Python application for analyzing about $130M a year in tariff spend for the Americas MP&amp;L data enhancement program, joining customs and broker datasets across the region's facilities (400K+ records).</li>
+          <li>Integrated an internal LLM interface so non-technical users can ask about reconciliations and broker declarations in plain English instead of SQL.</li>
+          <li>Built automated processing and reporting workflows, and led the migration from SQLite to PostgreSQL for scale and multi-user access.</li>
+          <li>$11.5M in recovery identified.</li>
+        </ul></td></tr>
+        <tr id="ev-cnn"><td>Aug 2025 – Jan 2026</td><td>Machine learning engineer, UC Berkeley</td><td>Autodiff engine from scratch that matched PyTorch on MNIST<button type="button" class="exp" aria-expanded="false" aria-controls="x-cnn">Details</button></td></tr>
+        <tr class="more" id="x-cnn" hidden><td colspan="3"><ul>
+          <li>Built an automatic differentiation and backpropagation engine with convolutional and fully connected layers, ReLU, and SGD and Adam optimizers.</li>
+          <li>Wrote an end-to-end training, evaluation and benchmarking pipeline on MNIST.</li>
+          <li>Validated it against a matched PyTorch implementation with identical architecture, initialization and hyperparameters.</li>
+          <li>Checked fidelity through loss curves, gradient norms and convergence behavior. See <a href="#fig6">Figure 6</a>.</li>
+        </ul></td></tr>
       </tbody>
     </table>
+
+    <figure class="figi" id="fig5">
+      <div class="lanes" id="f5l">
+        <div class="lane"><span><b>By hand</b><small>about 120 min per report</small></span><div class="prog"><i></i></div><span class="count"></span><div class="pile"></div></div>
+        <div class="lane app"><span><b>With HAMAT</b><small>5–7 min per report</small></span><div class="prog"><i></i></div><span class="count"></span><div class="pile"></div></div>
+      </div>
+      <div class="figctl"><span class="figbtns"><button type="button" id="f5b">Run two hours</button></span><span id="f5c" aria-live="polite"></span></div>
+      <figcaption><b>Figure 5.</b> Two hours of RF antenna reports at Hirschmann, by hand and with HAMAT, the PyQt6 app I built. Report times follow the measured ranges: about 120 minutes by hand, 5–7 minutes with HAMAT.</figcaption>
+    </figure>
+
+    <figure class="figi" id="fig6">
+      <div class="bpwrap">
+        <canvas id="f6" role="img" aria-label="A network with two inputs, two ReLU hidden units and one output, showing values, weights and gradients"></canvas>
+        <canvas id="f6l" role="img" aria-label="Loss after each update"></canvas>
+      </div>
+      <div class="figctl"><span class="figbtns"><button type="button" id="f6f">Forward</button><button type="button" id="f6b">Backward</button><button type="button" id="f6u">Update</button><button type="button" id="f6t">Train 15 steps</button><button type="button" id="f6r">Reset</button></span><span class="figread" id="f6x" aria-live="polite"></span></div>
+      <figcaption><b>Figure 6.</b> One training step of a tiny network, done the way my autodiff engine does it: a forward pass computes every value, a backward pass applies the chain rule from the loss back to every weight, and SGD nudges each weight against its gradient. My engine does the same for convolutional layers, with SGD and Adam.</figcaption>
+    </figure>
 
     <p class="note"><b>Channel (c)</b><span class="k" style="background:var(--c)"></span>green trace</p>
     <h2><span class="n">3</span>Ventures and teaching</h2>
@@ -243,19 +331,50 @@
 </div>
 <script type="module">
   import { drawStack } from './plot.js';
-  import { towerFigure, gaussFigure } from './figs.js';
+  import { towerFigure, gaussFigure, bayesFigure, raceFigure, backpropFigure } from './figs.js';
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const $ = id => document.getElementById(id);
   const cs = getComputedStyle(document.documentElement), v = n => cs.getPropertyValue(n).trim();
-  drawStack(document.getElementById('fig1'), {
+  const stack = drawStack(document.getElementById('fig1'), {
     colors: [v('--a'), v('--b'), v('--c')], ink: v('--ink'), soft: v('--soft'), grid: v('--rule'), paper: v('--paper'),
     serif: v('--serif'), sans: v('--sans'), ph: 110,
     onPick: e => { const t = document.getElementById('ev-' + e.id); if (!t) return; t.classList.remove('flash'); void t.offsetWidth; t.classList.add('flash'); t.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
   });
   const go = () => {
-    towerFigure({ canvas: $('f2'), slider: $('f2n'), out: $('f2o'), readout: $('f2r') });
-    gaussFigure({ canvas: $('f3'), slider: $('f3t'), out: $('f3o'), readout: $('f3r'), fbar: $('f3f'), gbar: $('f3g') });
+    bayesFigure({ chips: $('f2c'), canvas: $('f2'), prior: $('f2p'), priorOut: $('f2po'), table: $('f2t'), readout: $('f2r') });
+    towerFigure({ canvas: $('f3'), slider: $('f3n'), out: $('f3o'), readout: $('f3r') });
+    gaussFigure({ canvas: $('f4'), slider: $('f4t'), out: $('f4o'), readout: $('f4r'), fbar: $('f4f'), gbar: $('f4g') });
+    raceFigure({ lanes: $('f5l').children, clock: $('f5c'), button: $('f5b'), reduce: reduceMotion });
+    backpropFigure({ canvas: $('f6'), lossCanvas: $('f6l'), readout: $('f6x'),
+      buttons: { forward: $('f6f'), backward: $('f6b'), update: $('f6u'), train: $('f6t'), reset: $('f6r') } });
   };
   (document.fonts ? document.fonts.ready : Promise.resolve()).then(go);
+
+  /* Engineering rows open to show the full detail. */
+  document.querySelectorAll('.exp').forEach(b => b.addEventListener('click', () => {
+    const open = b.getAttribute('aria-expanded') !== 'true', row = $(b.getAttribute('aria-controls'));
+    b.setAttribute('aria-expanded', open); b.textContent = open ? 'Less' : 'Details'; row.hidden = !open;
+  }));
+
+  /* Hovering an entry lights up its peaks in Figure 1. */
+  const PEAKS = { tet2: ['tet1', 'tet2'], tet1: ['tet1', 'tet2'], mca: ['npwee', 'mca'], npwee: ['npwee', 'mca'] };
+  const entryOf = t => {
+    let e = t.closest && t.closest('tr[id^="ev-"], h3[id^="ev-"], tr.more, .body > *');
+    if (!e) return null;
+    if (e.matches('tr.more')) e = e.previousElementSibling;
+    if (e.matches('tr[id^="ev-"], h3[id^="ev-"]')) return e;
+    for (let p = e; p; p = p.previousElementSibling) { if (p.matches('h3[id^="ev-"]')) return p; if (p.matches('h2, table')) return null; }
+    return null;
+  };
+  let lit = null;
+  const light = e => {
+    if (e === lit) return; if (lit) lit.classList.remove('hl'); lit = e;
+    if (!e) return stack.highlight(null);
+    e.classList.add('hl'); const id = e.id.slice(3);
+    stack.highlight(PEAKS[id] || [id]);
+  };
+  document.querySelector('.body').addEventListener('mouseover', ev => light(entryOf(ev.target)));
+  document.querySelector('.body').addEventListener('mouseleave', () => light(null));
 </script>
 </body>
 </html>
