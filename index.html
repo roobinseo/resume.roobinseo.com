@@ -89,6 +89,10 @@
   .chip[aria-pressed="true"] { border-color:var(--c); box-shadow:inset 3px 0 0 var(--c); }
   .chip[aria-pressed="false"] { box-shadow:inset 3px 0 0 var(--rule); }
   .chip:hover { border-color:var(--ink); }
+  #f7 { height:260px; } .rates.cmp { max-width:420px; }
+  .key7 { display:flex; gap:18px; font:400 13px var(--sans); color:var(--soft); margin:6px 0 0 40px; }
+  .key7 i { display:inline-block; width:22px; vertical-align:middle; margin-right:6px; }
+  .k7o { border-top:1.5px solid var(--b); } .k7t { border-top:5px solid rgba(26,34,51,.22); }
   .rates { width:100%; margin-top:14px; font:400 13.5px var(--sans); }
   .rates th { font-weight:500; border-top:0; border-bottom:1px solid var(--ink); padding:4px 12px 4px 0; }
   .rates td { padding:5px 12px 5px 0; border-bottom:1px solid var(--rule); color:var(--ink); white-space:nowrap; }
@@ -154,7 +158,7 @@
     .lbl { display:none; }
     .figi canvas { height:230px; }
     .chips { grid-template-columns:1fr 1fr; }
-    table.rates { display:table; } .rates tbody { display:table-row-group; } .rates tr { display:table-row; padding:0; border:0; }
+    table.rates { display:table; } .rates thead { display:table-header-group; } .rates tbody { display:table-row-group; } .rates tr { display:table-row; padding:0; border:0; }
     .rates td, .rates th { display:table-cell; padding:4px 8px 4px 0; border-bottom:1px solid var(--rule); }
     .rates td i { max-width:44px; }
     .lane { grid-template-columns:110px 1fr 70px; }
@@ -271,7 +275,8 @@
           <li>Built an automatic differentiation and backpropagation engine with convolutional and fully connected layers, ReLU, and SGD and Adam optimizers.</li>
           <li>Wrote an end-to-end training, evaluation and benchmarking pipeline on MNIST.</li>
           <li>Validated it against a matched PyTorch implementation with identical architecture, initialization and hyperparameters.</li>
-          <li>Checked fidelity through loss curves, gradient norms and convergence behavior. See <a href="#fig6">Figure 6</a>.</li>
+          <li>Checked fidelity through loss curves, gradient norms and convergence behavior: 97.45% vs PyTorch’s 97.70% test accuracy with Adam. See <a href="#fig7">Figure 7</a>.</li>
+          <li>Physics 77/88 final project with a team of five.</li>
         </ul></td></tr>
       </tbody>
     </table>
@@ -291,7 +296,16 @@
         <canvas id="f6l" role="img" aria-label="Loss after each update"></canvas>
       </div>
       <div class="figctl"><span class="figbtns"><button type="button" id="f6f">Forward</button><button type="button" id="f6b">Backward</button><button type="button" id="f6u">Update</button><button type="button" id="f6t">Train 15 steps</button><button type="button" id="f6r">Reset</button></span><span class="figread" id="f6x" aria-live="polite"></span></div>
-      <figcaption><b>Figure 6.</b> One training step of a tiny network, done the way my autodiff engine does it: a forward pass computes every value, a backward pass applies the chain rule from the loss back to every weight, and SGD nudges each weight against its gradient. My engine does the same for convolutional layers, with SGD and Adam.</figcaption>
+      <figcaption><b>Figure 6.</b> One training step of a tiny network, done the way our autodiff engine does it: a forward pass computes every value, a backward pass applies the chain rule from the loss back to every weight, and SGD nudges each weight against its gradient. Our engine does the same for convolutional layers, with SGD and Adam.</figcaption>
+    </figure>
+
+    <figure class="figi" id="fig7">
+      <div class="chips" id="f7c" aria-label="Optimizer and learning rate"></div>
+      <canvas id="f7" role="img" aria-label="Training loss over five epochs on MNIST for our engine and PyTorch"></canvas>
+      <div class="key7"><span><i class="k7o"></i>Our engine</span><span><i class="k7t"></i>PyTorch</span><span>log scale</span></div>
+      <div class="figctl"><span class="figread" id="f7r" aria-live="polite"></span></div>
+      <table class="rates cmp" id="f7t"></table>
+      <figcaption><b>Figure 7.</b> Real training runs from our benchmark: the same convolutional network (693,714 parameters, same seed) trained on MNIST for 5 epochs in our NumPy engine and in PyTorch. Choose an optimizer to compare the logged loss, averaged over every 20 steps, and the final test accuracy. <a href="https://github.com/jackegawa/CNN_Physics77">Code and logs</a>.</figcaption>
     </figure>
 
     <p class="note"><b>Channel (c)</b><span class="k" style="background:var(--c)"></span>green trace</p>
@@ -331,7 +345,8 @@
 </div>
 <script type="module">
   import { drawStack } from './plot.js';
-  import { towerFigure, gaussFigure, bayesFigure, raceFigure, backpropFigure } from './figs.js';
+  import { towerFigure, gaussFigure, bayesFigure, raceFigure, backpropFigure, cnnFigure } from './figs.js';
+  import { RUNS } from './cnn-runs.js';
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const $ = id => document.getElementById(id);
   const cs = getComputedStyle(document.documentElement), v = n => cs.getPropertyValue(n).trim();
@@ -347,6 +362,7 @@
     raceFigure({ lanes: $('f5l').children, clock: $('f5c'), button: $('f5b'), reduce: reduceMotion });
     backpropFigure({ canvas: $('f6'), lossCanvas: $('f6l'), readout: $('f6x'),
       buttons: { forward: $('f6f'), backward: $('f6b'), update: $('f6u'), train: $('f6t'), reset: $('f6r') } });
+    cnnFigure({ chips: $('f7c'), canvas: $('f7'), table: $('f7t'), readout: $('f7r'), runs: RUNS });
   };
   (document.fonts ? document.fonts.ready : Promise.resolve()).then(go);
 

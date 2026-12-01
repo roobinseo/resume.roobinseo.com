@@ -281,3 +281,40 @@ export function backpropFigure({ canvas, buttons, readout, lossCanvas }) {
   for (const [k, b] of Object.entries(buttons)) b.addEventListener('click', async () => { if (busy) return; await act[k](); draw(); });
   reset(); onResize(draw); draw();
 }
+
+/* ---------- Figure 7: real training runs, our engine vs PyTorch ---------- */
+export function cnnFigure({ chips, canvas, table, readout, runs }) {
+  const ORDER = [['Adam 0.001', 'Adam', 'learning rate 0.001'], ['Adam 0.01', 'Adam', 'learning rate 0.01'],
+                 ['SGD 0.01', 'SGD', 'learning rate 0.01'], ['SGD 0.001', 'SGD', 'learning rate 0.001']];
+  let key = ORDER[0][0];
+  chips.innerHTML = ORDER.map(([k, a, b]) => `<button type="button" class="chip" data-k="${k}"><b>${a}</b>${b}</button>`).join('');
+  const STEPS = 4690, EPOCH = 938;
+  function draw() {
+    const r = runs[key], { c, w, h } = canvasFor(canvas), P = { l: 40, r: 12, t: 12, b: 30 };
+    const sx = s => P.l + s / STEPS * (w - P.l - P.r), LO = Math.log10(0.01), HI = Math.log10(4), sy = y => h - P.b - (Math.log10(Math.max(y, 0.01)) - LO) / (HI - LO) * (h - P.t - P.b);
+    c.strokeStyle = v('--rule'); c.lineWidth = 1;
+    for (let e = 1; e < 5; e++) { c.beginPath(); c.moveTo(sx(e * EPOCH), P.t); c.lineTo(sx(e * EPOCH), h - P.b); c.stroke(); }
+    c.strokeStyle = v('--ink'); c.beginPath(); c.moveTo(P.l, P.t); c.lineTo(P.l, h - P.b); c.lineTo(w - P.r, h - P.b); c.stroke();
+    c.fillStyle = v('--soft'); c.font = `12px ${v('--sans')}`; c.textAlign = 'center';
+    for (let e = 1; e <= 5; e++) c.fillText(w < 520 ? e : `epoch ${e}`, sx((e - 0.5) * EPOCH), h - P.b + 17);
+    c.textAlign = 'right'; [0.01, 0.1, 1].forEach(y => { c.fillText(y, P.l - 8, sy(y) + 4); c.beginPath(); c.moveTo(P.l - 4, sy(y)); c.lineTo(P.l, sy(y)); c.stroke(); });
+    c.save(); c.translate(12, sy(0.1)); c.rotate(-Math.PI / 2); c.textAlign = 'center'; c.fillText('training loss', 0, 0); c.restore();
+    const line = (L, col, lw, dash) => {
+      c.strokeStyle = col; c.lineWidth = lw; c.setLineDash(dash); c.beginPath();
+      L.forEach((y, i) => { const X = sx(i * 20 + 10), Y = sy(y); i ? c.lineTo(X, Y) : c.moveTo(X, Y); }); c.stroke(); c.setLineDash([]);
+    };
+    line(r.torch.loss, 'rgba(26,34,51,.22)', 5, []);
+    line(r.ours.loss, v('--b'), 1.4, []);
+    const row = (name, f) => `<tr><td>${name}</td><td>${f(r.ours)}</td><td>${f(r.torch)}</td></tr>`;
+    table.innerHTML = '<thead><tr><th></th><th>Our engine</th><th>PyTorch</th></tr></thead><tbody>'
+      + row('Test accuracy', x => x.acc.toFixed(2) + '%') + row('Seconds per epoch', x => x.sec.toFixed(1))
+      + row('Peak memory', x => x.mem + ' MB') + '</tbody>';
+    const gap = Math.abs(r.ours.acc - r.torch.acc).toFixed(2);
+    readout.textContent = r.ours.acc < 20
+      ? 'Too small a step: both frameworks stall at loss ln 10 ≈ 2.30 and label every test digit “1”, which is right 11.35% of the time. They fail identically.'
+      : `Both reach about ${r.ours.acc.toFixed(1)}% on the 10,000 test digits, ${gap} points apart. Ours runs ${(r.ours.sec / r.torch.sec).toFixed(1)}× slower in pure NumPy.`;
+    [...chips.children].forEach(b => b.setAttribute('aria-pressed', b.dataset.k === key));
+  }
+  chips.addEventListener('click', e => { const b = e.target.closest('.chip'); if (b) { key = b.dataset.k; draw(); } });
+  draw(); onResize(draw);
+}
